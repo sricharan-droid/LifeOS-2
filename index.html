@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#304A39">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Life OS — Forest Edition</title>
+
+    <link rel="stylesheet" href="Style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#304A39">
+</head>
+
+<body>
+<main class="app">
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard">
+        <p class="eyebrow">YOUR DAILY OVERVIEW</p>
+        <h2>Command Center.</h2>
+        <p class="muted">A little progress every day.</p>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-box">
+                <span>✓</span>
+                <h3 id="dash-tasks">0/0</h3>
+                <p>Tasks done</p>
+            </div>
+
+            <div class="dashboard-box">
+                <span>💧</span>
+                <h3 id="dash-water">0 ml</h3>
+                <p>Water intake</p>
+            </div>
+
+            <div class="dashboard-box">
+                <span>🌙</span>
+                <h3 id="dash-sleep">--</h3>
+                <p>Sleep</p>
+            </div>
+
+            <div class="dashboard-box">
+                <span>🏋️</span>
+                <h3 id="dash-workout">Rest</h3>
+                <p>Training</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HEADER -->
+
+    <header class="top">
+        <p class="eyebrow">YOUR PERSONAL SANCTUARY</p>
+        <h1>Life OS <span>。</span></h1>
+        <p class="quote">Grow quietly. Progress daily.</p>
+    </header>
+
+
+    <!-- WELCOME -->
+
+    <section class="welcome">
+        <p class="eyebrow">YOUR JOURNEY</p>
+        <h2>Welcome back.</h2>
+        <p>Take a breath. Every small step matters.</p>
+
+        <div class="date" id="today-date">
+            YOUR NEW DAY BEGINS HERE
+        </div>
+    </section>
+
+
+    <!-- TASK MANAGER -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>Today's focus</h2>
+            <span>今日</span>
+        </div>
+
+        <div class="card">
+
+            <p class="card-label">DAILY TASKS</p>
+
+            <div class="progress-info">
+                <h3 id="task-count">0 tasks completed</h3>
+                <span id="progress-text">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="task-input">
+
+                <input
+                    type="text"
+                    id="task-input"
+                    placeholder="What needs to be done?"
+                >
+
+                <select id="task-priority">
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <button id="add-task">+</button>
+
+            </div>
+
+            <div id="task-list"></div>
+
+            <p class="muted">
+                Small steps create big changes.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- GROWTH -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>Your growth</h2>
+            <span>成長</span>
+        </div>
+
+        <div class="growth-card">
+            <div class="tree">🌱</div>
+            <h3>Keep growing.</h3>
+            <p>Every milestone is another leaf on your tree.</p>
+        </div>
+
+    </section>
+
+
+<!-- QUICK NOTES -->
+
+<section class="section" id="notes-section">
+
+    <div class="section-heading">
+        <h2>Quick notes</h2>
+        <span>記録</span>
+    </div>
+
+    <div class="card">
+
+        <p class="card-label">YOUR PERSONAL JOURNAL</p>
+
+        <textarea
+            id="notes-input"
+            placeholder="Write your thoughts, ideas, plans..."
+            rows="6"
+        ></textarea>
+
+        <button id="save-notes">Save notes</button>
+
+        <p id="notes-status" class="muted">
+            Your thoughts deserve a place.
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- GYM TRACKER -->
+
+    <section class="section" id="gym-section">
+
+        <div class="section-heading">
+            <h2>Training ground</h2>
+            <span>鍛錬</span>
+        </div>
+
+        <div class="card">
+
+            <p class="card-label">YOUR WORKOUT</p>
+
+            <h3 id="workout-day">Today's session</h3>
+
+            <p class="muted" id="workout-name">
+                Your workout will appear here.
+            </p>
+
+            <div id="workout-list"></div>
+
+            <p class="muted" id="workout-progress">
+                0 exercises completed
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- HYDRATION TRACKER -->
+
+    <section class="section" id="hydration-section">
+
+        <div class="section-heading">
+            <h2>Hydration</h2>
+            <span>水</span>
+        </div>
+
+        <div class="card">
+
+            <p class="card-label">DAILY WATER INTAKE</p>
+
+            <h3 id="water-total">0 ml</h3>
+
+            <div class="water-bottle">
+                <div class="water-fill" id="water-fill"></div>
+            </div>
+
+            <p class="muted" id="water-progress">
+                Start your hydration journey.
+            </p>
+
+            <button id="add-bottle">
+                + Add 1 litre
+            </button>
+
+            <div class="water-custom">
+
+                <input
+                    type="number"
+                    id="custom-water"
+                    placeholder="Amount in ml"
+                    min="1"
+                >
+
+                <button id="add-custom-water">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SLEEP TRACKER -->
+
+    <section class="section" id="sleep-section">
+
+        <div class="section-heading">
+            <h2>Sleep sanctuary</h2>
+            <span>睡眠</span>
+        </div>
+
+        <div class="card">
+
+            <p class="card-label">YOUR REST</p>
+
+            <h3 id="sleep-duration">--</h3>
+
+            <p class="muted" id="sleep-message">
+                Record your sleep to begin.
+            </p>
+
+            <div class="sleep-input">
+                <label for="sleep-bedtime">Bedtime</label>
+                <input type="time" id="sleep-bedtime">
+            </div>
+
+            <div class="sleep-input">
+                <label for="sleep-waketime">Wake-up time</label>
+                <input type="time" id="sleep-waketime">
+            </div>
+
+            <button id="save-sleep">
+                Save sleep record
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- WEEKLY HISTORY -->
+
+    <section class="section" id="history-section">
+
+        <div class="section-heading">
+            <h2>Your journey</h2>
+            <span>記録</span>
+        </div>
+
+        <div class="card">
+
+            <p class="card-label">LAST 7 DAYS</p>
+
+            <div id="weekly-history">
+                <p class="muted">
+                    Your weekly history will appear here.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>静寂 — Find your own pace.</p>
+    </footer>
+
+</main>
+
+<script src="Script.js"></script>
+<script src="Script.js"></script
+</body>
+</html>
